@@ -469,8 +469,9 @@ mobile/
 
 ## 依存パッケージの版の固定
 
-脆弱性（GHSA-g3hv-75wg-m249、GHSA-3g3m-2fjr-6pw4）を避けるため、`package.json` の `resolutions` で
-間接的に使われる `minimatch` を 11.0.3、`glob` を 14.0.3 に固定しています。
+脆弱性（GHSA-g3hv-75wg-m249、GHSA-3g3m-2fjr-6pw4、GHSA-cf2h-pxjq-68xw、GHSA-hqmv-qgp3-jx75、
+GHSA-qxr8-q827-836c）を避けるため、`package.json` の `resolutions` で間接的に使われる `minimatch` を 11.0.10、
+`glob` を 14.0.7 に固定しています。
 ESLint や Expo が求める版（`minimatch` 3／10、`glob` 13）より新しいメジャー版を、強制的に使わせています。
 
 - `minimatch` 11 は `require('minimatch')` を関数として呼べません。eslint-plugin-react と eslint-plugin-import の
@@ -478,9 +479,11 @@ ESLint や Expo が求める版（`minimatch` 3／10、`glob` 13）より新し�
   有効にすると lint が `TypeError: ... is not a function` で止まります。いまの設定ではどれも使っていません。
 - ESLint のルールを足したら、`yarn lint` が落ちないか確かめてください。
 - ESLint・Expo・Jest が修正版に対応したら `resolutions` を外し、`yarn install` で元の版の決め方に戻します。
-- `resolutions` を外したら、`glob` が 14.0.2 以上、`minimatch` が 11.0.1 以上になっているかを手で確かめます。
+- `resolutions` を外したら、`glob` が 14.0.6 以上、`minimatch` が 11.0.8 以上になっているかを手で確かめます。
   Dependabot は `resolutions` を考慮せずに誤検出したため、アラート #1・#2 は閉じました。そのため、自動では知らせが来ません。
   確かめるには `yarn why glob` と `yarn why minimatch` を実行します。
+- 固定している版に新しい脆弱性が見つかっても、上と同じ理由で知らせが来ないことがあります。`minimatch` と `glob` の
+  セキュリティ勧告（GitHub の Security タブ）をときどき確かめ、修正版が出たら `resolutions` の版を上げます。
 
 ## 次の作業
 
