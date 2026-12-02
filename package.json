@@ -38,8 +38,8 @@
     "e2e": "sh scripts/e2e.sh"
   },
   "resolutions": {
-    "minimatch": "11.0.3",
-    "glob": "14.0.3"
+    "minimatch": "11.0.10",
+    "glob": "14.0.7"
   },
   "private": true,
   "packageManager": "yarn@4.18.1",
