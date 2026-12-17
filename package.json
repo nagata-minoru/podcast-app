@@ -38,7 +38,7 @@
     "e2e": "sh scripts/e2e.sh"
   },
   "resolutions": {
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.13",
     "glob": "14.0.7"
   },
   "private": true,
